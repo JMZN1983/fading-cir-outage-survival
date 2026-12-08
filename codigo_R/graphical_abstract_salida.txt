@@ -1,0 +1,41 @@
+kappa: C1 2.863, match(-20) 0.0668, match(-10) 0.2081
+      T        Jakes        match        cross            C1 ratio_match
+1 0.005 5.730206e-03 6.276968e-03 4.867688e-03  1.025094e-04   1.0954175
+2 0.010 4.849391e-03 5.534163e-03 3.516492e-03  1.656665e-06   1.1412080
+3 0.020 3.198554e-03 4.423529e-03 1.913467e-03  4.326900e-10   1.3829780
+4 0.050 9.413186e-04 2.429179e-03 3.164493e-04  7.709099e-21   2.5806130
+5 0.100 2.910332e-04 9.265118e-04 1.578758e-05  9.369466e-39   3.1835261
+6 0.200 6.230429e-05 1.353257e-04 3.929511e-08  1.384004e-74   2.1720133
+7 0.300 1.242107e-05 1.976626e-05 9.780513e-11 2.044371e-110   1.5913491
+8 0.400 3.303194e-06 2.887144e-06 2.434359e-13 3.019827e-146   0.8740463
+9 0.500 1.199647e-06 4.217086e-07 6.059095e-16 4.460715e-182   0.3515273
+  factor_cross
+1 1.177193e+00
+2 1.379042e+00
+3 1.671601e+00
+4 2.974627e+00
+5 1.843432e+01
+6 1.585548e+03
+7 1.269981e+05
+8 1.356905e+07
+9 1.979911e+09
+graphical_abstract.png written
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3

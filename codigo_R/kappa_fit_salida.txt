@@ -1,0 +1,12 @@
+== kappa ajustado a E[D]_Jakes(0 dB) ==
+P=1 kappa_fit=0.579 f_D ; ratio OU/Jakes at -20,-15,-10,-5,0 dB: 0.116 0.206 0.359 0.625 1
+P=2 kappa_fit=0.718 f_D ; ratio OU/Jakes at -15,-10,-5,0 dB: 0.196 0.358 0.643 1
+P=4 kappa_fit=0.890 f_D ; ratio OU/Jakes at -5,0 dB: 0.653 1
+
+== Sensibilidad a la histeresis (P=1, C1): ratio OU / ley profunda Jakes ==
+h=1 dB: 0.0092 0.0165 0.0303  (rho0 = -20,-15,-10 dB)
+h=3 dB: 0.0235 0.0421 0.0769  (rho0 = -20,-15,-10 dB)
+h=6 dB: 0.0383 0.0685 0.1245  (rho0 = -20,-15,-10 dB)
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS

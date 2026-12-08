@@ -1,0 +1,45 @@
+kappa C1 = 2.8631 f_D
+
+== (a) AR(1) con alpha = J0(2 pi f_D T_s): E[D] exacto (Teorema 2) / E[D] Jakes simulado, P = 1 ==
+ Ts_fD kappa_AR  ED_m20 ratio_m20 ED_m10 ratio_m10
+ 0.001  0.00987 0.25365    6.7640 2.6244    21.082
+ 0.002  0.01974 0.12682    3.3820 1.3122    10.541
+ 0.005  0.04935 0.05073    1.3527 0.5248     4.216
+ 0.010  0.09872 0.02536    0.6762 0.2624     2.108
+ 0.020  0.19759 0.01267    0.3379 0.1311     1.053
+ 0.050  0.49656 0.00504    0.1344 0.0522     0.419
+ 0.100  1.01244 0.00247    0.0659 0.0256     0.206
+kappa matched: 0.0668 (-20 dB), 0.2081 (-10 dB); T_s f_D con kappa_AR = kappa matched: 0.0068, 0.0211
+chequeo -20 dB, T=0.1: ley 0.000245 | sim 0.000291
+chequeo -10 dB, T=0.1: ley 0.0175 | sim 0.0208
+curvas listas, T = 0.05 
+curvas listas, T = 0.1 
+
+== (b) Margen requerido (dB) para p_blk(T) = eps, P = 1, histéresis 3 dB ==
+   (dM < 0: el modelo difusivo indica menos margen del necesario => sub-dimensiona)
+   eps T_fD M_Jakes  M_C1 M_match20 M_AR_Ts0.01  dM_C1 dM_match20  dM_AR
+ 1e-03 0.05    19.7 10.10      21.8        20.7  -9.62    2.03634  1.001
+ 1e-04 0.05    24.9 11.73      24.9        23.7 -13.21    0.00105 -1.291
+ 1e-05 0.05    30.0 12.97      27.0        25.6 -17.00   -2.96310 -4.382
+ 1e-03 0.10    16.9  7.72      19.9        18.7  -9.14    3.02224  1.890
+ 1e-04 0.10    22.0  9.20      22.6        21.3 -12.77    0.67850 -0.658
+ 1e-05 0.10    26.9 10.33      24.5        23.0 -16.58   -2.42234 -3.863
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3

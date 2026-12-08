@@ -1,0 +1,79 @@
+
+== 3. Analítico ==
+     P ED_integral  ED_serie ED_laplace ED_profundo        EU frac_outage
+[1,] 1   0.0539525 0.0539525  0.0539525        0.05  0.346574  0.13470400
+[2,] 2   0.0554153 0.0554153  0.0554153        0.05  1.596570  0.03354460
+[3,] 4   0.0566845 0.0566845  0.0566845        0.05 22.924700  0.00246654
+
+-- Corolario 7(ii): fracción con histéresis -> F_Gamma(P, P*rho0) --
+P=1 eps=1e-01  frac=0.247816  F_Gamma=0.259182
+P=1 eps=1e-02  frac=0.258068  F_Gamma=0.259182
+P=1 eps=1e-03  frac=0.259071  F_Gamma=0.259182
+P=3 eps=1e-01  frac=0.055460  F_Gamma=0.062857
+P=3 eps=1e-02  frac=0.062116  F_Gamma=0.062857
+P=3 eps=1e-03  frac=0.062783  F_Gamma=0.062857
+
+== 4. Monte Carlo (n trayectorias por celda) ==
+ P       dt   BGK    ref   bias_OU   z_OU bias_exact z_exact   bias_EM    z_EM
+ 1 1.00e-03 FALSE 0.0540  9.56e-03 18.360   0.009435 17.8950  8.41e-03 16.3413
+ 1 1.00e-03  TRUE 0.0540  4.38e-04  0.925   0.000388  0.8235 -5.73e-04 -1.2463
+ 1 2.50e-04 FALSE 0.0540  4.40e-03  9.011   0.004172  8.4815  3.84e-03  7.8713
+ 1 2.50e-04  TRUE 0.0540  1.91e-04  0.411   0.000371  0.7856  1.11e-04  0.2366
+ 1 6.25e-05 FALSE 0.0540  1.26e-03  2.709   0.003010  6.2205  1.87e-03  3.9161
+ 1 6.25e-05  TRUE 0.0540 -3.37e-04 -0.730  -0.000147 -0.3149 -9.35e-05 -0.1979
+ 2 1.00e-03 FALSE 0.0554  7.20e-03 16.568   0.007508 17.3226  6.15e-03 14.4010
+ 2 1.00e-03  TRUE 0.0554  5.20e-05  0.129   0.000667  1.6510 -3.10e-05 -0.0786
+ 2 2.50e-04 FALSE 0.0554  3.02e-03  7.358   0.003840  9.1480  3.23e-03  7.7532
+ 2 2.50e-04  TRUE 0.0554  1.07e-04  0.268  -0.000128 -0.3225  4.45e-04  1.1101
+ 2 6.25e-05 FALSE 0.0554  1.70e-03  4.185   0.002495  6.0583  1.52e-03  3.7371
+ 2 6.25e-05  TRUE 0.0554  4.48e-05  0.112   0.000019  0.0477  7.48e-05  0.1871
+ 4 1.00e-03 FALSE 0.0567  4.79e-03 13.994   0.004741 13.9559  5.15e-03 15.1403
+ 4 1.00e-03  TRUE 0.0567  9.31e-05  0.294   0.000386  1.1915 -4.54e-04 -1.4351
+ 4 2.50e-04 FALSE 0.0567  2.44e-03  7.268   0.002217  6.7994  2.62e-03  7.8204
+ 4 2.50e-04  TRUE 0.0567  4.24e-04  1.312  -0.000334 -1.0445 -2.77e-04 -0.8710
+ 4 6.25e-05 FALSE 0.0567  1.48e-03  4.482   0.001592  4.8600  5.63e-04  1.7196
+ 4 6.25e-05  TRUE 0.0567 -3.54e-04 -1.110   0.000155  0.4853 -3.43e-04 -1.0802
+ EM_neg
+  10150
+   8703
+   9958
+   9503
+   9797
+   8977
+    105
+    122
+     28
+     32
+      8
+      4
+      0
+      0
+      0
+      0
+      0
+      0
+
+== 5. KS: R_t desde OU (2P brownianos) vs CIR exacto, t = 0.5 ==
+P=1  D=0.0073  p=0.669
+P=2  D=0.0066  p=0.784
+P=4  D=0.0097  p=0.304
+
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
