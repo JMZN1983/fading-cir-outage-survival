@@ -10,7 +10,7 @@ ED_jakes_deep <- function(P, r1, r0) {
   integrate(f, 0, a1, rel.tol = 1e-10)$value / (pi * fD * sqrt(2) * exp(lgamma((n + 1) / 2) - lgamma(n / 2)))
 }
 J <- read.csv("jakes_comparacion_ED.csv")
-M <- subset(read.csv("m3_sesgo.csv"), model == "M3" & dt == min(dt) & n >= 50)
+M <- subset(read.csv("m3_sesgo.csv"), model == "M3" & dt == min(dt) & n >= 50 & !is.na(ED_bgk))  # v2: celdas que violan la regla del 30% excluidas
 ## eje logarítmico con rótulos 10^k (plotmath) y marcas menores
 logaxis <- function(side, lim, cex = 1) {
   e <- floor(log10(lim[1])):ceiling(log10(lim[2]))

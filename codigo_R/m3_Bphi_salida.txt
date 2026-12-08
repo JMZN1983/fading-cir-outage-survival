@@ -1,31 +1,10 @@
-"B_phi","P","rho0_dB","dt","n","ED_bgk","se_bgk","shift_frac"
-0.1,1,-20,5e-04,4214,0.0285589700996699,0.000336717165077389,0.19948350985842
-0.1,1,-15,5e-04,6363,0.0580421970768493,0.000531961353459936,0.112177821287406
-0.1,1,-10,5e-04,10004,0.113695521791285,0.000851848980650959,0.0630822246797261
-0.1,1,-5,5e-04,14615,0.231363085870681,0.00158212179746415,0.0354737418223525
-0.1,1,0,5e-04,14666,0.607627267148506,0.00494667918745401,0.019948350985842
-
-"B_phi","P","rho0_dB","dt","n","ED_bgk","se_bgk","shift_frac"
-0.1,1,-20,0.00025,4243,0.0282650836672172,0.000332789818890346,0.141056142555782
-0.1,1,-15,0.00025,6476,0.058425571340333,0.000539444755747537,0.0793216981310575
-0.1,1,-10,0.00025,10071,0.113912570747691,0.000869546181249647,0.0446058688433677
-0.1,1,-5,0.00025,14650,0.23203614334471,0.0016005697593379,0.0250837233966463
-0.1,1,0,0.00025,14723,0.60297357875433,0.00495649855897496,0.0141056142555782
-
-"B_phi","P","rho0_dB","dt","n","ED_bgk","se_bgk","shift_frac"
-10,1,-20,5e-04,71508,0.000988434860435018,2.58609917421449e-06,1.9948350985842
-10,1,-15,5e-04,167121,0.00213016915887283,5.30606085804474e-06,1.12177821287406
-10,1,-10,5e-04,199942,0.00582894789488974,1.49347264763204e-05,0.630822246797261
-10,1,-5,5e-04,180696,0.0190697746491344,5.27141513415941e-05,0.354737418223525
-10,1,0,5e-04,113324,0.0768556748791079,0.000265671704001123,0.19948350985842
-
-"B_phi","P","rho0_dB","dt","n","ED_bgk","se_bgk","shift_frac"
-10,1,-20,0.00025,122088,0.000789756159491604,1.99247033069479e-06,1.41056142555782
-10,1,-15,0.00025,199959,0.00184108242189652,4.6574322205768e-06,0.793216981310575
-10,1,-10,0.00025,204344,0.0056353758857613,1.4575679368388e-05,0.446058688433677
-10,1,-5,0.00025,183133,0.0185610048434745,5.12094141803319e-05,0.250837233966463
-10,1,0,0.00025,114768,0.0754235697232678,0.000258844351276025,0.141056142555782
-
+### Rscript m3_Bphi.R 0.1 0.00025
+  B_phi P rho0_dB      dt     n     ED_bgk       se_bgk shift_frac
+1   0.1 1     -20 0.00025  4291 0.02797920 0.0003282913 0.14105614
+2   0.1 1     -15 0.00025  6505 0.05823117 0.0005367517 0.07932170
+3   0.1 1     -10 0.00025 10087 0.11379305 0.0008674901 0.04460587
+4   0.1 1      -5 0.00025 14662 0.23191533 0.0015980700 0.02508372
+5   0.1 1       0 0.00025 14731 0.60255281 0.0049521360 0.01410561
 R version 4.3.3 (2024-02-29)
 Platform: x86_64-pc-linux-gnu (64-bit)
 Running under: Ubuntu 24.04.5 LTS
@@ -45,5 +24,85 @@ attached base packages:
 
 loaded via a namespace (and not attached):
 [1] compiler_4.3.3
-sh: 0: getcwd() failed: No such file or directory
-sh: 0: getcwd() failed: No such file or directory
+
+### Rscript m3_Bphi.R 0.1 0.0005
+  B_phi P rho0_dB    dt     n     ED_bgk       se_bgk shift_frac
+1   0.1 1     -20 5e-04  4276 0.02816242 0.0003329197 0.19948351
+2   0.1 1     -15 5e-04  6401 0.05776207 0.0005290564 0.11217782
+3   0.1 1     -10 5e-04 10022 0.11352310 0.0008491341 0.06308222
+4   0.1 1      -5 5e-04 14631 0.23113068 0.0015781828 0.03547374
+5   0.1 1       0 5e-04 14678 0.60698702 0.0049391928 0.01994835
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+
+### Rscript m3_Bphi.R 10 0.00025
+  B_phi P rho0_dB      dt      n     ED_bgk       se_bgk shift_frac
+1    10 1     -20 0.00025 138143         NA           NA  1.4105614
+2    10 1     -15 0.00025 226751         NA           NA  0.7932170
+3    10 1     -10 0.00025 222934         NA           NA  0.4460587
+4    10 1      -5 0.00025 192439 0.01767004 4.869072e-05  0.2508372
+5    10 1       0 0.00025 117976 0.07335844 2.515086e-04  0.1410561
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+
+### Rscript m3_Bphi.R 10 0.0005
+  B_phi P rho0_dB    dt      n     ED_bgk       se_bgk shift_frac
+1    10 1     -20 5e-04  79428         NA           NA  1.9948351
+2    10 1     -15 5e-04 189415         NA           NA  1.1217782
+3    10 1     -10 5e-04 224314         NA           NA  0.6308222
+4    10 1      -5 5e-04 193345         NA           NA  0.3547374
+5    10 1       0 5e-04 117824 0.07391008 0.0002550061  0.1994835
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+[1] C
+
+time zone: Etc/UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3
+

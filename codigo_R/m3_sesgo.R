@@ -25,7 +25,15 @@ freq_edges <- function(N, dt) (0:N - N / 2) / (N * dt)
 to_fft_order <- function(m, N) c(m[(N / 2 + 1):N], m[1:(N / 2)])
 mass_cdf <- function(N, dt, F) to_fft_order(diff(F(freq_edges(N, dt))), N)
 F_jakes  <- function(f) 0.5 + asin(pmin(pmax(f / fD, -1), 1)) / pi
-F_cauchy <- function(g) function(f) 0.5 + atan(f / g) / pi        # correlación e^{-2 pi g |tau|}
+F_cauchy <- function(g) function(f) 0.5 + atan(f / g) / pi
+## v2: espectro de Cauchy con ALIASING EXACTO para la malla dt (núcleo de Poisson
+## de la secuencia muestreada, correlación rho^|k|, rho = exp(-2 pi g dt)); la masa por
+## celda es la integral exacta del núcleo, así las muestras tienen la ley exacta del OU
+## (la versión v1 truncaba en Nyquist y renormalizaba: varianza local de incrementos ~77%).
+F_cauchy_alias <- function(g, dt) {
+  rho <- exp(-2 * pi * g * dt); A <- (1 + rho) / (1 - rho)
+  function(f) 0.5 + atan(A * tan(pi * pmin(pmax(f * dt, -0.5), 0.5))) / pi
+}        # correlación e^{-2 pi g |tau|}
 circ_conv <- function(a, b) Re(fft(fft(a) * fft(b), inverse = TRUE)) / length(a)
 gen_gain <- function(mass) {
   N <- length(mass)
@@ -55,8 +63,8 @@ ED_ou <- function(P, r1, r0, kappa)
 
 run <- function(model, P, rho0_dB, dt) {
   mass <- switch(model,
-    OU = { m <- mass_cdf(Nfft, dt, F_cauchy(kap_ou / (2 * pi))); m / sum(m) },
-    M3 = { m <- pmax(circ_conv(mass_cdf(Nfft, dt, F_jakes), mass_cdf(Nfft, dt, F_cauchy(B_mix / (4 * pi)))), 0); m / sum(m) })
+    OU = { m <- mass_cdf(Nfft, dt, F_cauchy_alias(kap_ou / (2 * pi), dt)); m / sum(m) },
+    M3 = { m <- pmax(circ_conv(mass_cdf(Nfft, dt, F_jakes), mass_cdf(Nfft, dt, F_cauchy_alias(B_mix / (4 * pi), dt))), 0); m / sum(m) })
   sig2q <- switch(model, OU = kap_ou, M3 = B_mix / 2)   # 2 c(0) a, c(0) = 1/2
   nrep <- max(1, round(Ttarget / (Nfft * dt)))
   acc <- setNames(vector("list", 2 * length(rho0_dB)), c(paste0("raw", rho0_dB), paste0("bgk", rho0_dB)))
@@ -71,8 +79,12 @@ run <- function(model, P, rho0_dB, dt) {
   }
   do.call(rbind, lapply(rho0_dB, function(d0) {
     a <- acc[[paste0("raw", d0)]]; b <- acc[[paste0("bgk", d0)]]
+    g0 <- 10^(d0 / 10) * P; g1 <- 10^((d0 - hyst_dB) / 10) * P
+    shift_frac <- beta * (sqrt(4 * g1 * sig2q) + sqrt(4 * g0 * sig2q)) * sqrt(dt) / (g0 - g1)
+    ok <- shift_frac <= 0.3   # v2: barreras ordenadas y desplazamiento <= 30% de la banda
     data.frame(model = model, P = P, rho0_dB = d0, dt = dt, n = length(b),
-               ED_raw = mean(a), ED_bgk = mean(b), se_bgk = sd(b) / sqrt(length(b)))
+               ED_raw = mean(a), ED_bgk = if (ok) mean(b) else NA,
+               se_bgk = if (ok) sd(b) / sqrt(length(b)) else NA, shift_frac = shift_frac)
   }))
 }
 
@@ -105,4 +117,5 @@ fin$ED_OU <- mapply(function(P, d) ED_ou(P, 10^((d - hyst_dB) / 10), 10^(d / 10)
 cat("\n== (M3) corregido (dt = 2.5e-4) frente a Jakes y OU ==\n")
 print(format(fin[, c("P", "rho0_dB", "n", "ED_bgk", "se_bgk", "ED_mix_old", "ED_Jakes", "ED_OU", "ratio_bgk", "ratio_old")], digits = 4), row.names = FALSE)
 write.csv(rbind(val[, names(m3)], m3), "m3_sesgo.csv", row.names = FALSE)
+write.csv(fin, "m3_sesgo_final.csv", row.names = FALSE)
 cat("\n"); print(sessionInfo())

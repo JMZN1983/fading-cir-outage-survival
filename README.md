@@ -11,6 +11,17 @@ for (M1) Ornstein–Uhlenbeck multipath gains (total power = CIR / squared Besse
 (M2) Clarke/Jakes band-limited Doppler, and (M3) Clarke with diffusive phases, and
 the survival-time unavailability `p_blk(T)`.
 
+## Versions
+
+* **v2 (current `main`)**: corrected (M3) generator. The scattered-phase Lorentzian spectrum is now
+  integrated over each DFT bin with its exact aliased (periodized) form, so the increment variance of
+  the simulated gains matches the target; the previous truncated spectrum gave about 77% of it.
+  Cells in which the BGK continuity correction shifts a threshold by more than 30% of the hysteresis
+  band are reported as `NA` and excluded from the tables and from Fig. 1. Affected files:
+  `m3_sesgo.R`, `m3_Bphi.R`, `fig_ED.R`, their CSV/console outputs and `figuras/fig_ED.png`.
+  All other scripts and results are unchanged.
+* **v1** (git tag `v1`): code of the first version of the manuscript.
+
 ## Requirements
 
 * R ≥ 4.3 (tested with R 4.3.3 on Ubuntu 24.04). **Base R only**: no packages are needed.
@@ -40,13 +51,13 @@ Rscript outage_histeresis.R
 | Sec. IV, numerical verification of E[D], E[U] and the Laplace transform; Euler–Maruyama, exact OU and exact CIR Monte Carlo with BGK correction | `outage_histeresis.R` | `outage_histeresis_mc.csv` | 1 min |
 | Table I (OU/Jakes ratio of E[D]) and Jakes simulations | `jakes_comparacion.R` | `jakes_comparacion_ED.csv`, `jakes_comparacion_sim.csv` | 3 min |
 | κ fitted at 0 dB (Sec. VI) | `kappa_fit.R` | console | < 1 s |
-| (M3) with discrete-monitoring (BGK) correction, B_φ = f_D | `m3_sesgo.R` | `m3_sesgo.csv` | 3.5 min |
+| (M3) with discrete-monitoring (BGK) correction, B_φ = f_D; OU control | `m3_sesgo.R` | `m3_sesgo.csv`, `m3_sesgo_final.csv` | a few min |
 | Table II (M3 sensitivity to B_φ) | `m3_Bphi.R <B_phi> <dt>` (defaults 1, 5e-4); e.g. `Rscript m3_Bphi.R 0.1 2.5e-4` | `m3_Bphi_<B>_<dt>.csv` | 15 s each |
 | Fig. 1 (E[D] vs threshold) | `fig_ED.R` (reads the two CSVs above) | `fig_ED.png` (= `figuras/fig_ED.png`) | < 1 s |
 | κ matched at the operating threshold; cross-threshold calibration | `calib_mismo_umbral.R` | `calib_mismo_umbral.csv`, `calib_cruzada.csv` | 10 s |
 | Long Jakes simulations and long-tail comparison (`Rscript cola_larga.R 250 150` reproduces `cola_larga.csv`) | `cola_larga.R [reps_P1] [reps_P2] [P] [rho0_dB] [seed]` | `cola_larga.csv`, `sim_D.rds` | 11 min |
 | Table III and Fig. 2 (unavailability p_blk(T), survival time) | `seccion7_final.R [folder]` (default `sims_jakes`) | `seccion7_tabla.csv`, `seccion7_cola.csv`, `seccion7_resumen.txt`, `../figuras/aplicacion_bloque.png` | 35 s |
-| Supplement Tables S-I (AR(1)) and S-II (fade margin in dB) | `margen_dB.R [folder]` (default `sims_jakes`) | `margen_dB_AR1.csv`, `margen_dB.csv`, `margen_dB_curvas.rds` | 30 s |
+| Supplement Tables S-I (OU interpolation of the sampled AR(1) model) and S-II (fade margin in dB) | `margen_dB.R [folder]` (default `sims_jakes`) | `margen_dB_AR1.csv`, `margen_dB.csv`, `margen_dB_curvas.rds` | 30 s |
 | Graphical abstract | `graphical_abstract.R [folder]` (default `sims_jakes`) | `../figuras/graphical_abstract.png` | 20 s |
 | Earlier block-outage computation; its functions are reused by `cola_larga.R` | `aplicacion_bloque.R` | `aplicacion_bloque.csv` | 50 s |
 
