@@ -43,11 +43,18 @@ dB <- seq(-30, 0, by = 0.5)
 ou <- sapply(dB, function(d) ED_ou1(P, 10^((d - hyst_dB)/10), 10^(d/10)) / kap)
 jd <- sapply(dB, function(d) ED_jd(P, 10^((d - hyst_dB)/10), 10^(d/10)))
 
+## eje logarítmico con rótulos 10^k (plotmath) y marcas menores
+logaxis <- function(side, lim, cex = 1) {
+  e <- floor(log10(lim[1])):ceiling(log10(lim[2]))
+  axis(side, at = 10^e, labels = as.expression(lapply(e, function(k) bquote(10^.(k)))), las = 1, cex.axis = cex)
+  axis(side, at = as.vector(outer(2:9, 10^e)), labels = FALSE, tcl = -0.2)
+}
 png("../figuras/graphical_abstract.png", width = 2400, height = 1000, res = 220)
 op <- par(mfrow = c(1, 2), mar = c(4.2, 4.6, 3.2, 1), col.axis = ink2, col.lab = ink, fg = ink2, family = "sans")
 ## Panel A
 plot(dB, jd, log = "y", type = "n", ylim = c(1e-4, 1), xlim = c(-30, 0), xlab = expression("threshold " * rho[0] * " (dB)"),
-     ylab = expression("mean outage duration  " * E * "[" * D * "]" %.% f[D]), las = 1)
+     ylab = expression("mean outage duration  " * E * "[" * D * "]" %.% f[D]), las = 1, yaxt = "n")
+logaxis(2, c(1e-4, 1))
 abline(h = 10^(-4:0), col = "#e6e6e6", lwd = 1); abline(v = seq(-30, 0, 10), col = "#e6e6e6", lwd = 1)
 lines(dB, jd, col = col["jakes"], lwd = 2, lty = 2)
 points(J$rho0_dB, J$ED_Jakes, pch = 16, col = col["jakes"], cex = 1.2)
@@ -60,18 +67,20 @@ legend("topleft", bty = "n", cex = 0.75, text.col = ink,
        col = col[c("jakes", "jakes", "c1")], lty = c(NA, 2, 1), pch = c(16, NA, NA), lwd = 2)
 ## Panel B
 fl <- function(y) ifelse(y < 1e-8, NA, y)
-plot(Tf, fl(pJ), log = "xy", type = "n", ylim = c(1e-8, 2e-2), xlab = expression("survival time  " * T %.% f[D]),
-     ylab = expression("unavailability  " * p[blk](T)), las = 1)
+plot(Tf, fl(pJ), log = "xy", type = "n", ylim = c(1e-8, 2e-2), xlab = expression("survival time  " * italic(T) %.% f[D]),
+     ylab = expression("unavailability  " * p[blk](italic(T))), las = 1, yaxt = "n", xaxt = "n")
+logaxis(2, c(1e-8, 1e-2))
+xt <- c(0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5); axis(1, at = xt, labels = format(xt, drop0trailing = TRUE, scientific = FALSE))
 abline(h = 10^(-8:-2), col = "#e6e6e6", lwd = 1)
 lines(Tf, fl(pJ), col = col["jakes"], lwd = 2, lty = 2); points(Tf, pJ, pch = 16, col = col["jakes"], cex = 1.2)
 lines(Tf, fl(pM), col = col["match"], lwd = 2, lty = 1); points(Tf, fl(pM), pch = 17, col = col["match"], cex = 1.1)
 lines(Tf, fl(pX), col = col["cross"], lwd = 2, lty = 4); points(Tf, fl(pX), pch = 15, col = col["cross"], cex = 1.1)
 lines(Tf, fl(pC), col = col["c1"], lwd = 2, lty = 1); points(Tf, fl(pC), pch = 1, col = col["c1"], cex = 1.1)
 text(0.0108, 7e-7, expression("then < " * 10^-9), adj = 0, col = ink, cex = 0.72)
-mtext(expression(bold("B. Survival-time unavailability, ") * rho[0] * bold(" = -20 dB")), side = 3, line = 1.2, adj = 0, col = ink)
+mtext(expression(bold("B. Survival-time unavailability, ") * bold(rho[0] == -20~"dB")), side = 3, line = 1.2, adj = 0, col = ink)
 legend("bottomleft", bty = "n", cex = 0.72, text.col = ink,
-       legend = c("Jakes (band-limited)", "OU matched at -20 dB: conservative, then too low",
-                  "OU matched at -10 dB: \u226518\u00d7 too low for T\u00b7fD \u2265 0.1", "OU, coherence-time calibration"),
+       legend = c("Jakes (band-limited)", expression("OU matched at"~-20~"dB: conservative, then too low"),
+                  expression("OU matched at"~-10~"dB:"~"">=18 %*% ""~"too low for"~italic(T) >= 0.1/f[D]), "OU, coherence-time calibration"),
        col = col[c("jakes", "match", "cross", "c1")], lty = c(2, 1, 4, 1), pch = c(16, 17, 15, 1), lwd = 2)
 par(op); invisible(dev.off())
 cat("graphical_abstract.png written\n"); print(sessionInfo())

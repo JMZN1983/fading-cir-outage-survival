@@ -85,8 +85,14 @@ write.csv(tab, "seccion7_tabla.csv", row.names = FALSE)
 write.csv(cola, "seccion7_cola.csv", row.names = FALSE)
 
 ## --- figura del artículo ------------------------------------------------
+## eje logarítmico con rótulos 10^k (plotmath) y marcas menores
+logaxis <- function(side, lim, cex = 1) {
+  e <- floor(log10(lim[1])):ceiling(log10(lim[2]))
+  axis(side, at = 10^e, labels = as.expression(lapply(e, function(k) bquote(10^.(k)))), las = 1, cex.axis = cex)
+  axis(side, at = as.vector(outer(2:9, 10^e)), labels = FALSE, tcl = -0.2)
+}
 png("../figuras/aplicacion_bloque.png", width = 1600, height = 600, res = 150)
-op <- par(mfrow = c(1, 3), mar = c(4.2, 4.4, 2.5, 1))
+op <- par(mfrow = c(1, 3), mar = c(4.4, 5.0, 2.5, 1), cex.lab = 1.2, cex.axis = 1.1, mgp = c(2.9, 0.8, 0))
 Tf <- exp(seq(log(0.003), log(0.4), length.out = 45))
 for (i in seq_len(nrow(cases))) {
   P <- cases$P[i]; d0 <- cases$rho0_dB[i]; key <- paste(P, d0)
@@ -98,13 +104,17 @@ for (i in seq_len(nrow(cases))) {
   mm <- muM * excess_hyb(Tf, P, r1, r0, km, eig_ou(P, r1, r0, km)); mm[mm < 1e-8] <- NA
   dj <- deep_jakes(P, r1, r0, 5e5); jd <- sapply(Tf, function(t) dj$mu * mean(pmax(dj$D - t, 0)))
   Ts <- exp(seq(log(0.005), log(0.4), length.out = 14)); js <- pblk_emp(D, Tt, Ts); js[js <= 0] <- NA
-  plot(Tf, jd, log = "xy", type = "l", lty = 2, lwd = 2, ylim = c(1e-8, 1),
-       xlab = "survival time T  (units of 1/f_D)", ylab = "unavailability p_blk(T)",
-       main = sprintf("P = %d, rho0 = %d dB, 3 dB hysteresis", P, d0))
+  plot(Tf, jd, log = "xy", type = "l", lty = 2, lwd = 2, ylim = c(1e-8, 1), xaxt = "n", yaxt = "n",
+       xlab = expression("survival time"~italic(T)~~"(units of"~1/f[D]*")"),
+       ylab = expression("unavailability"~~p[blk](italic(T))),
+       main = bquote(list(italic(P) == .(P), rho[0] == .(d0)~"dB", "3 dB hysteresis")))
+  logaxis(2, c(1e-8, 1))
+  xt <- c(0.005, 0.01, 0.02, 0.05, 0.1, 0.2)
+  axis(1, at = xt, labels = format(xt, drop0trailing = TRUE, scientific = FALSE), gap.axis = 0)
   lines(Tf, c1, col = "red", lwd = 2)
   lines(Tf, mm, col = "red", lwd = 2, lty = 4)
   points(Ts, js, pch = 16)
-  if (i == 2) legend("bottomleft", bty = "n", cex = 0.8,
+  if (i == 2) legend("bottomleft", bty = "n", cex = 0.95,
     legend = c("OU/CIR exact, coherence-time calibration (C1)", "OU/CIR exact, matched at threshold",
                "Jakes deep-fade law", "Jakes simulation"),
     col = c("red", "red", "black", "black"), lty = c(1, 4, 2, NA), pch = c(NA, NA, NA, 16), lwd = c(2, 2, 2, NA))
