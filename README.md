@@ -13,7 +13,10 @@ the survival-time unavailability `p_blk(T)`.
 
 ## Versions
 
-* **v2 (current `main`)**: corrected (M3) generator. The scattered-phase Lorentzian spectrum is now
+* **Current `main` (2026-12-10)**: v2 plus `ic_pblk_batch_means.R`, which gives batch-means standard errors
+  for the simulated Jakes unavailability and 95% confidence intervals for the OU/Jakes ratios quoted in
+  Section VII and Table III. No other script or result changed.
+* **v2** (git tag/release `v2`): corrected (M3) generator. The scattered-phase Lorentzian spectrum is now
   integrated over each DFT bin with its exact aliased (periodized) form, so the increment variance of
   the simulated gains matches the target; the previous truncated spectrum gave about 77% of it.
   Cells in which the BGK continuity correction shifts a threshold by more than 30% of the hysteresis
@@ -58,6 +61,7 @@ Rscript outage_histeresis.R
 | Long Jakes simulations and long-tail comparison (`Rscript cola_larga.R 250 150` reproduces `cola_larga.csv`) | `cola_larga.R [reps_P1] [reps_P2] [P] [rho0_dB] [seed]` | `cola_larga.csv`, `sim_D.rds` | 11 min |
 | Table III and Fig. 2 (unavailability p_blk(T), survival time) | `seccion7_final.R [folder]` (default `sims_jakes`) | `seccion7_tabla.csv`, `seccion7_cola.csv`, `seccion7_resumen.txt`, `../figuras/aplicacion_bloque.png` | 35 s |
 | Supplement Tables S-I (OU interpolation of the sampled AR(1) model) and S-II (fade margin in dB) | `margen_dB.R [folder]` (default `sims_jakes`) | `margen_dB_AR1.csv`, `margen_dB.csv`, `margen_dB_curvas.rds` | 30 s |
+| Confidence intervals for Table III and Sec. VII (batch means over consecutive outages, B = 10, 20, 40 batches per run; 95% log-scale CI for the OU/Jakes ratio) | `ic_pblk_batch_means.R sims_jakes seccion7_cola.csv seccion7_tabla.csv` | `ic_pblk_resultados.csv`, `ic_pblk_salida.txt` | 10 s |
 | Graphical abstract | `graphical_abstract.R [folder]` (default `sims_jakes`) | `../figuras/graphical_abstract.png` | 20 s |
 | Earlier block-outage computation; its functions are reused by `cola_larga.R` | `aplicacion_bloque.R` | `aplicacion_bloque.csv` | 50 s |
 
