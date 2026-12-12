@@ -91,6 +91,10 @@ Reproducibility check (2026-12-08, clean R 4.3.3 session): `Rscript cola_larga.R
 f_D = 1 (time in Doppler periods), unit power per path, hysteresis margin 3 dB unless stated otherwise.
 Comments in the scripts are in Spanish.
 
+## AI assistance
+
+AI-assisted tools (Claude, Anthropic) were used in preparing and verifying parts of this code; all results were checked by the authors.
+
 ## License
 
 MIT (see `LICENSE`).
