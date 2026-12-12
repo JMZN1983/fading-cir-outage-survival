@@ -16,6 +16,11 @@ the survival-time unavailability `p_blk(T)`.
 * **Current `main` (2026-12-10)**: v2 plus `ic_pblk_batch_means.R`, which gives batch-means standard errors
   for the simulated Jakes unavailability and 95% confidence intervals for the OU/Jakes ratios quoted in
   Section VII and Table III. No other script or result changed.
+  Note (2026-12-12): the batches assign each batch a time proportional to its number of outages, because the
+  stored simulations do not keep onset times, so the batch-means error omits the variability of the outage rate.
+  This component is negligible: at −20 dB (P = 1) the rate varies by 0.28% across the four independent runs,
+  and the between-run relative standard errors (0.11, 0.19, 0.31 at 10, 12, 15 mean durations) agree with the
+  batch-means ones (0.11, 0.16, 0.29). See the header of `ic_pblk_batch_means.R`.
 * **v2** (git tag/release `v2`): corrected (M3) generator. The scattered-phase Lorentzian spectrum is now
   integrated over each DFT bin with its exact aliased (periodized) form, so the increment variance of
   the simulated gains matches the target; the previous truncated spectrum gave about 77% of it.

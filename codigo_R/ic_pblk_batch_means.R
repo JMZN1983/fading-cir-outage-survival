@@ -1,6 +1,12 @@
 ## Intervalos de confianza por batch means para p_blk(T) de Jakes (Sec. VII).
 ## Uso: Rscript ic_pblk_batch_means.R <carpeta sims_jakes> <seccion7_cola.csv> <seccion7_tabla.csv>
 ## Cada .rds = una realización independiente; D en orden temporal. Solo R base.
+## NOTA (2026-12-12, revisión externa): cada lote recibe un tiempo proporcional a su número de outages
+## (Tb = Ttot * n_b / n), porque los .rds no guardan los instantes de inicio. Así el error estándar omite la
+## variabilidad de la tasa de outages y su covarianza con las duraciones. Verificación: a -20 dB (P = 1) la tasa
+## n/Ttot varía solo 0.28% entre las 4 realizaciones independientes (semillas 11-14), y el error relativo entre
+## realizaciones (honesto por construcción) es 0.11, 0.19 y 0.31 a 10, 12 y 15 E D, frente a 0.11, 0.16 y 0.29
+## por batch means (B = 20). La componente omitida es despreciable y los IC del artículo se mantienen.
 args <- commandArgs(TRUE)
 simdir <- args[1]; cola <- read.csv(args[2]); tabla <- read.csv(args[3])
 fs <- list.files(simdir, pattern = "^sim_D.*\\.rds$", full.names = TRUE)
